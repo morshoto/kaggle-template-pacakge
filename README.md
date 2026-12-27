@@ -10,7 +10,7 @@ Develop machine learning models to predict. The goal is to improve understanding
 ├── docs           <---- Documents, logs
 │   ├── Log.md     <---- Day tracking work
 │   ├── Paper.md   <---- Paper research
-│   └── Scoring.md <---- Score tracking table
+│   └── Score.md <---- Score tracking table
 ├── paper          <---- Papers to read, get inspired
 ├── nb             <---- Created on jupyter notebook
 ├── nb_download    <---- Public notebook from kaggle
@@ -80,3 +80,7 @@ Run the evaluation tests and executable examples with the existing NumPy depende
 uv run --no-project --with 'numpy>=2.2.6' python -m unittest discover -s tests/core -v
 uv run --no-project --with 'numpy>=2.2.6' python -m doctest README.md src/pipelines/train.py
 ```
+
+## Research workflow
+
+Start with the [competition strategy](docs/Strategy.md) and [validation record](docs/CV.md). Turn [previous solutions](docs/references/README.md) into testable hypotheses and capture reusable lessons in the [retrospective](docs/Retrospective.md).
