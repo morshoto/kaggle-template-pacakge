@@ -1,0 +1,3 @@
+interface:
+  display_name: "Plan a Kaggle experiment"
+  short_description: "Define controls, budgets and decision criteria"

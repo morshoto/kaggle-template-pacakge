@@ -1,0 +1,3 @@
+interface:
+  display_name: "Review a Kaggle experiment"
+  short_description: "Check comparisons and submission evidence"
