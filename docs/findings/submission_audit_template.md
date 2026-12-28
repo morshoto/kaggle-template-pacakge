@@ -116,6 +116,24 @@ reports `engine_seed_applied = false` or an equivalent limitation.
 
 ## 6. Promotion decision
 
+### Kaggle readiness
+
+Classify the purpose as competitive, exploratory or operational. Record
+a verdict for each row, including unavailable evidence and its owner.
+
+| Check | Pass / Hold / Fail / N/A | Evidence |
+| --- | --- | --- |
+| Inputs | | Expected and loaded model, dataset and notebook versions, file hashes and exclusions |
+| Execution | | Exact notebook version or file hash, output producer, fallback, schema, key coverage and resource use |
+| Competitiveness | | Matched held-out control, candidate, score difference, coverage and decision threshold |
+
+A preview verifies only the exercised path and scale. If quality is unknown,
+record the question an exploratory run would answer and the slot cost.
+For a scored run, link the submission ID to the exact version, hidden rerun
+status and observed score. Leave pending and failed scores empty.
+
+### Decision
+
 - **Canonical policy changed:** Yes / No
 - **Submission created or pushed:** Yes / No / N/A
 - **Decision:** Promote / Do not promote / Hold / Retry

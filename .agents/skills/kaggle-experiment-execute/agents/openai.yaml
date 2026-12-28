@@ -1,0 +1,3 @@
+interface:
+  display_name: "Run a Kaggle experiment"
+  short_description: "Run approved trials and recover interrupted jobs"
