@@ -25,8 +25,8 @@ def is_kaggle() -> bool:
 
 
 def resolve_raw_dir() -> Path:
-    if os.getenv("RAW_DIR"):
-        return Path(os.getenv("RAW_DIR")).expanduser()
+    if raw_dir := os.getenv("RAW_DIR"):
+        return Path(raw_dir).expanduser()
 
     if is_kaggle() and COMPETITION:
         return Path("/kaggle/input") / COMPETITION

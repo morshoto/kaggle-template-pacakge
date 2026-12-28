@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+# Check the index so partially staged edits are tested as they will be committed.
+snapshot=$(mktemp -d)
+trap 'rm -rf "$snapshot"' EXIT
+git ls-files -z -- src pyproject.toml requirements-static.txt .python-version > "$snapshot/paths"
+git checkout-index --prefix="$snapshot/" --stdin -z < "$snapshot/paths"
+cd "$snapshot"
+if [ ! -f requirements-static.txt ]; then
+    echo "Pre-commit needs requirements-static.txt in the Git index. Stage the static-check setup first." >&2
+    exit 1
+fi
+uv run --isolated --no-project --with-requirements requirements-static.txt ruff check src/
+uv run --isolated --no-project --with-requirements requirements-static.txt mypy src/

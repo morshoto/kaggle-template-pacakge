@@ -103,3 +103,19 @@ echo "$KAGGLE_API_TOKEN" | head -c 6; echo
 ### Legacy Kaggle CLI / kaggle.json
 
 This repository prefers **kagglehub**. The legacy `kaggle` CLI / `kaggle.json` credentials may not work with newer token formats (e.g., `KGAT_...`).
+
+## Optional local checks
+
+With uv installed, run `sh .githooks/pre-commit` from the root after staging
+changes. The hook reconstructs the Git index in a temporary directory and
+checks all of `src/` with pinned Ruff and mypy versions. The first run may
+download tools. The isolated check skips NumPy and pandas internals.
+
+To run this automatically, check `git config --get core.hooksPath` first.
+If you have no custom hook configuration, run
+`git config --local core.hooksPath .githooks`. This affects all linked
+worktrees. Undo that setting with `git config --local --unset core.hooksPath`.
+
+Keep generated predictions, weights and credentials out of commits.
+Use `artifacts/` for private outputs and review staged notebook cells and
+outputs even when adjacent cache files are ignored.

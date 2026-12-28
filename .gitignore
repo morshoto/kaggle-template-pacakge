@@ -1,3 +1,7 @@
+.codex/
+.DS_Store
+.ruff_cache/
+
 # Custom ignore
 catboost_info/
 pnpm-lock.yaml
@@ -9,6 +13,19 @@ data/**
 !data/**/
 !data/README.md
 !data/**/.gitkeep
+
+# Notebook-generated datasets, predictions, caches and model weights
+/nb/**/artifacts/
+/nb/**/checkpoints/
+/nb/**/cache/
+/nb/**/*.parquet
+/nb/**/*.npy
+/nb/**/*.npz
+/nb/**/*.pt
+/nb/**/*.pth
+/nb/**/*.safetensors
+/nb/**/*.pkl
+/nb/**/*.joblib
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
