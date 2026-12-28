@@ -44,6 +44,8 @@ The dataset provided for this competition consists of.
 
 ### Evaluation
 
+For fixed folds, see [the worked comparison and run record](docs/Validation-tools.md).
+
 Use **fit -> predict -> evaluate** for validation. Models are responsible for
 producing predictions. Evaluation is responsible only for scoring those predictions.
 This runnable example uses the placeholder mean baseline and toy validation data:
